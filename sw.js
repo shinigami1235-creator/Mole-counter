@@ -31,7 +31,7 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys().then((names) => Promise.all(
-      names.filter((n) => n !== CACHE_NAME && n !== FACE_CACHE).map((n) => caches.delete(n))
+      names.filter((n) => n.startsWith('mole-counter-') && n !== CACHE_NAME && n !== FACE_CACHE).map((n) => caches.delete(n))
     )).then(() => self.clients.claim())
   );
 });
